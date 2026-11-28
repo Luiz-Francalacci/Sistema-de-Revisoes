@@ -61,9 +61,13 @@ public class Cliente {
     }
 
 
+    
     public String toString() {
-        return "Cliente [CPF: " + cpf + ", Nome: " + nome + "]";
+        return "Cliente [CPF: " + cpf + ", Nome: " + nome + ", Email: " 
+        + email + ", Telefone: " + telefone + "]";
     }
+
+
     
     
 
