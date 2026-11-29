@@ -4,7 +4,6 @@ import Model.Carro;
 import Model.Cliente;
 import Model.Mecanico;
 import Model.OrdemServico;
-import Model.Peca;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -158,15 +157,6 @@ public class ControleOficina {
         c.setQuilometragem(kmNovo);
         ordem.fechaOrdem(dataFim);
         return ordem;
-    }
-
-    public void cadastrarPecaEmOrdem(int numOrdemr, String descricao, float preco, String fabricante){
-        OrdemServico o = buscarOrdem(numOrdemr);
-        if(o.isAberta()){
-            o.addPeça(new Peca(descricao, preco, fabricante));
-        }else{
-            throw new IllegalArgumentException("Ordem ja fechada");
-        }
     }
 
 

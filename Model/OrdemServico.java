@@ -1,8 +1,6 @@
 package Model;
 
-import java.util.ArrayList;
 import java.time.LocalDate;
-import java.util.List;
 public class OrdemServico {
 
     private static int numOrdem = 1;
@@ -13,10 +11,8 @@ public class OrdemServico {
     private LocalDate dataInicio;
     private LocalDate dataFim;
     private float precoServico;
-    private float total;
     private Revisao historicoRevisao;
     private boolean revisao = false;
-    private List<Peca> pecas = new ArrayList<>();
     private boolean aberta = true;
 
     
@@ -28,7 +24,6 @@ public class OrdemServico {
         this.precoServico = precoServico;
         this.carro = carro;
         this.revisao = revisao;
-        this.total += this.precoServico;
     }
 
     public int getNumeroOrdem() {
@@ -74,30 +69,6 @@ public class OrdemServico {
 
     public float getPrecoServico() {
         return precoServico;
-    }
-
-    public void setPrecoServico(float precoServico) {
-        this.total -= this.precoServico;
-        this.precoServico = precoServico;
-         this.total += precoServico;
-    }
-
-    public float getTotal() {
-        return total;
-    }
-
-    public List<Peca> getPecas() {
-        return pecas;
-    }
-
-    public void addPeça(Peca peca){
-        this.pecas.add(peca);
-        this.total += peca.getPreco();
-    }
-    public void removePeca(Peca peca){
-        if(this.pecas.remove(peca)){
-            this.total -= peca.getPreco();
-        }
     }
 
     public boolean isAberta() {

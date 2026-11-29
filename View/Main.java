@@ -16,7 +16,7 @@ public class Main {
         
         int opcao = 0;
 
-        while(opcao != 11){
+        while(opcao != 10){
             System.out.println(
                 "SISTEMA OFICINA" +
                 "\n 1. Cadastrar Cliente\n" +
@@ -25,11 +25,10 @@ public class Main {
                 "\n 4. Abrir Ordem de Servico" +
                 "\n 5. Fechar Ordem de Servico" +
                 "\n 6. Ver Ordens Abertas" +
-                "\n 7. Adicionar Peca a Ordem" +
-                "\n 8. Lista de Revisoes Vencidas ou Proximas" +
-                "\n 9. Ver Historico do Carro" +
-                "\n 10. Consultar Carros por Cliente" +
-                "\n 11. Sair "
+                "\n 7. Lista de Revisoes Vencidas ou Proximas" +
+                "\n 8. Ver Historico do Carro" +
+                "\n 9. Consultar Carros por Cliente" +
+                "\n 10. Sair "
             );
 
             opcao = Integer.parseInt(teclado.nextLine());
@@ -127,7 +126,7 @@ public class Main {
                     LocalDate dataFim = LocalDate.parse(teclado.nextLine());
                     try {
                         OrdemServico ordemFechada = oficina.fechaOrdem(numeroOrdem, kmNovo, dataFim);
-                        System.out.println("Ordem fechada. Total: R$ " + ordemFechada.getTotal());
+                        System.out.println("Ordem fechada. Total: R$ " + ordemFechada.getPrecoServico());
                     }catch(IllegalArgumentException e){
                         System.out.println(e.getMessage());
                     }
@@ -147,9 +146,6 @@ public class Main {
                     break;
 
                 case 7:
-
-
-                case 8:
                     List<Carro> revisoes = oficina.revisaoProximaOuVencida();
                     if(revisoes.isEmpty()){
                         System.out.println("Nao existem revisoes proximas ou vencidas.");
@@ -163,7 +159,7 @@ public class Main {
                     }
                     break;
 
-                case 9:
+                case 8:
                     System.out.print("Placa do carro: ");
                     String placaHistorico = teclado.nextLine();
                     try {
@@ -176,7 +172,7 @@ public class Main {
                                 System.out.println(
                                     "Ordem " + ordem.getNumeroOrdem() +
                                     " | " + ordem.getDescricao() +
-                                    " | Total: R$ " + ordem.getTotal()
+                                    " | Total: R$ " + ordem.getPrecoServico()
                                 );
                             }
                         }
@@ -185,7 +181,7 @@ public class Main {
                     }
                     break;
 
-                case 10:
+                case 9:
                     System.out.print("CPF do cliente: ");
                     String cpfConsulta = teclado.nextLine();
                     try {
@@ -202,7 +198,7 @@ public class Main {
                     }
                     break;
 
-                case 11:
+                case 10:
 
                     break;
             

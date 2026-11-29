@@ -63,13 +63,14 @@ public class TestesController {
     @Test
     public void registraEBuscaOrdem(){
         assertTrue(o.isAberta());
-        assertSame(o, oficina.buscarOrdem(1));   
+        System.out.println(o.getNumeroOrdem()); 
+        assertSame(o, oficina.buscarOrdem(1));  
     }
 
     @Test 
     public void ordemNEncontrada(){
         IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, 
-            () -> oficina.buscarOrdem(10));
+            () -> oficina.buscarOrdem(1000));
         System.out.println(ex.getMessage());
         
     }
@@ -101,7 +102,6 @@ public class TestesController {
         assertEquals(15000, oficina.buscarCarro("1A2B3C").getQuilometragem());
         assertTrue(o.isAberta());
         assertNull(o.getDataFim());
-        assertNull(o.getDataFim());
     }
 
     @Test
@@ -112,7 +112,7 @@ public class TestesController {
         System.out.println(ex.getMessage());
     }
 
-    
+
 
 
 
