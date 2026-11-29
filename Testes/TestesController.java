@@ -1,8 +1,11 @@
 package Testes;
 import org.junit.jupiter.api.Test;
 
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
 
 import java.time.LocalDate;
@@ -43,14 +46,16 @@ public class TestesController {
 
     @Test
     public void excecaoClienteJaCadastrado(){
-        assertThrows(IllegalArgumentException.class, 
+        IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, 
             () -> oficina.cadastrarCliente("11163767802", "Roberto", "rob@gmail.com", "12512"));
+        System.out.println(ex.getMessage());
     }
 
     @Test 
     public void buscaClienteNCadastrado(){
-        assertThrows(IllegalArgumentException.class, 
+        IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, 
             () -> oficina.buscarCliente("143141"));
+        System.out.println(ex.getMessage());
     }
 
     //Testes Ordem de Servico
@@ -63,19 +68,51 @@ public class TestesController {
 
     @Test 
     public void ordemNEncontrada(){
-        assertThrows(IllegalArgumentException.class, 
+        IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, 
             () -> oficina.buscarOrdem(10));
+        System.out.println(ex.getMessage());
+        
     }
 
     @Test
     public void placaNExisteOrdemNCadastra(){
-        assertThrows(IllegalArgumentException.class, 
+        IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, 
             () -> oficina.abrirOrdemServico("Test", m, 10, "999", false, LocalDate.now()));
-        assertThrows(IllegalArgumentException.class, 
+        System.out.println(ex.getMessage());
+        ex = assertThrows(IllegalArgumentException.class, 
             () -> oficina.buscarOrdem(2));
+        System.out.println(ex.getMessage());
         System.out.println(oficina.getOrdensServico().toString());
     }
 
+    @Test 
+    public void fechaOrdemEKm(){
+        oficina.fechaOrdem(o.getNumeroOrdem(), 17000, LocalDate.parse("2026-11-29"));
+        assertFalse(o.isAberta());
+        assertEquals(17000, oficina.buscarCarro("1A2B3C").getQuilometragem());
+        assertEquals(LocalDate.parse("2026-11-29"), o.getDataFim());
+    }
+
+    @Test
+    public void mantemOrdemSeKmErrado(){
+        IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, 
+            () -> oficina.fechaOrdem(o.getNumeroOrdem(), 14000, LocalDate.parse("2026-11-29")));
+        System.out.println(ex.getMessage());
+        assertEquals(15000, oficina.buscarCarro("1A2B3C").getQuilometragem());
+        assertTrue(o.isAberta());
+        assertNull(o.getDataFim());
+        assertNull(o.getDataFim());
+    }
+
+    @Test
+    public void fechaOrdemFechada(){
+        oficina.fechaOrdem(o.getNumeroOrdem(), 17000, LocalDate.parse("2026-11-29"));
+        IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, 
+            () -> oficina.fechaOrdem(o.getNumeroOrdem(), 17000, LocalDate.parse("2026-11-29")));
+        System.out.println(ex.getMessage());
+    }
+
+    
 
 
 
