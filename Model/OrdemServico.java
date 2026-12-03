@@ -89,9 +89,15 @@ public class OrdemServico {
 
     @Override
     public String toString() {
-        return "OrdemServico [Numero da Ordem:" + numeroOrdem + 
-                ", Descricao: " + descricao + ", Mecanico:" + mecanico.getNome()
-                + ", Data de Inicio do Servico=" + dataInicio + "]";
+        if(this.isAberta()){
+            return "OrdemServico [Numero da Ordem:" + numeroOrdem + 
+                    ", Descricao: " + descricao + ", Mecanico:" + mecanico.getNome()
+                    + ", Data de Inicio do Servico: " + dataInicio + "]";
+        }else{
+            return "OrdemServico [Numero da Ordem:" + numeroOrdem + 
+                    ", Descricao: " + descricao + ", Mecanico:" + mecanico.getNome()
+                    + ", Data de Inicio do Servico: " + dataInicio + ", Data Fim do Servico :" + dataFim + "]";
+        }
     }
 
     

@@ -30,7 +30,12 @@ public class Mecanico {
     public void setTelefone(String telefone) {
         this.telefone = telefone;
     }
-    
 
+    @Override
+    public String toString() {
+        return "Mecanico [Nome: " + nome + ", Email: " + email + ", Telefone: " + telefone + "]";
+    }
+    
+    
 
 }

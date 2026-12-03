@@ -82,7 +82,7 @@ public class Carro {
 
     
     public String toString() {
-        return "Carro [Cliente: " + cliente + ", Placa: " + placa + "]";
+        return "Carro: [ Modelo: " + modelo + " Placa: "  + placa + " Cliente: " + cliente + "]";
     }
 
     

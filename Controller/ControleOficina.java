@@ -94,7 +94,7 @@ public class ControleOficina {
     public Carro cadastrarCarro(String cpf,String placa, String modelo, String fabricante, int ano, int quilometragem){
         Cliente c = buscarCliente(cpf);
         if(jaExisteCarro(placa)){
-            throw new IllegalArgumentException("O carro ja foi cadastrado anteriormente");
+            throw new IllegalArgumentException("A placa ja foi cadastrada anteriormente");
         }
         Carro carro = new Carro(c, placa, modelo, fabricante, ano, quilometragem);
         c.addCarro(carro);
